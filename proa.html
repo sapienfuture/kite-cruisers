@@ -9,7 +9,7 @@ Socket lift <output id=rise></output><input type=range id=travel min=0 max=2783 
 <div style="font-size:13px;line-height:1.8">Air draft <output id=air></output><br>Above tow eye <output id=mm></output><br>Nominal engagement <output id=eng></output><br>Joint overlap <output id=lap></output></div>
 <br>Ring spacing <output id="space20"></output></div>
 <div style="background:#e4eff0;padding:10px;border-radius:8px"><b style="font-size:13px">Beam depth and lower caps</b><br>
-<button id=slim onclick="layout16(0)">150 wide</button><button id=limit onclick="layout16(1)">120 wide</button><button id=tri onclick="layout16(2)">150 T</button><button id=penta onclick="layout16(3)">120 T</button><button id=hb onclick="layout16(4)">180 reference</button><p><button onclick="hang19.visible=!hang19.visible;draw()">Toggle hammocks</button></p>Mast collar to both posts<br>4.63 m spans · schematic<p id=choice></p>Wide adds lower side strips. Depth in mm.</div>
+<button id=slim onclick="layout16(0)">150 wide</button><button id=limit onclick="layout16(1)">120 wide</button><button id=tri onclick="layout16(2)">150 T</button><button id=penta onclick="layout16(3)">120 T</button><button id=hb onclick="layout16(4)">180 reference</button><p></p>Mast collar to both posts<br>4.63 m spans · schematic<p id=choice></p>Wide adds lower side strips. Depth in mm.</div>
 <p><button onclick="showPV(false)">Hide panels</button><button onclick="showPV(true)">Show panels</button><button onclick="view(33)">Step detail</button><button onclick="view(34)">Frame plan</button></p>
 <p><button onclick="view(27)">Elevation</button><button onclick="view(28)">Under frame</button><button onclick="view(29)">Beam end</button></p>
 <button onclick="view(22)">Canopy</button><button onclick="view(23)">Array plan</button><button onclick="view(26)">Mast gap</button><button onclick="view(24)">Socket head</button><button onclick="view(25)">Wing edge</button>
@@ -1242,7 +1242,7 @@ edge16([[125.0, 120, 7.1, 24.0, -30, 17.5], [170.0, 120, 0.9, 33.7, -30, 10.5], 
 edge16([[135.0, 150, 5.2, 38.0, 20, 12.0], [135.0, 150, 0.9, 38.0, 20, 9.1], [70.0, 130, 0.9, 4.6, 20, 1.4], [156.6, 150, 8.3, 2.2, -2], [80.0, 150, 0.9, 37.9, 20, 12.3], 0.225])
 edge16([[200.0, 120, 10.0, 38.0, 20, 15.0], [200.0, 120, 0.9, 38.0, 20, 8.1], [70.0, 120, 0.9, 7.8, 20, 2.3], [170.0, 120, 15.0, 8.5, -2], [200.0, 120, 1.0, 38.0, 20, 9.2], 0.225])
 edge16([[56.0, 180, 3.0, 11.2, -1], [51.8, 180, 0.9, 14.6, -1], [52.0, 130, 1.0, 2.4, -1], [155.0, 180, 4.7], [51.8, 180, 0.9, 10.0, -1], 0.225])
-const hang19=new T.Group();groups.frame.add(hang19)
+const hang19=new T.Group();groups.frame.add(hang19);hang19.visible=false
 function cord19(a,b,col,r){
  let v=b.clone().sub(a),p=a.clone().lerp(b,.5),o=tube(hang19,col,p.x,p.y,p.z,r,v.length());o.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),v.normalize())
 }
@@ -1925,7 +1925,7 @@ window.wall34=()=>{view(10);ctl.target.set(1.91,1.54,.53);c.position.copy(ctl.ta
 // WINGSTART
 {
 const panel=document.createElement('section')
-panel.innerHTML='<h3>80 m² concept kite</h3><button id="wide">Full rig</button><button id="boatOnly">Boat</button><label><input id="showWing" type="checkbox" checked> Show kite</label><label>Elevation <output id="wingDeg"></output><input type="range" min="32" max="78" value="45" id="wingAngle"></label><p>18 m flat span · 17 m from tow eye to canopy center. Illustrative ram-air wing and suspension lines. Independent of load studies and mast controls.</p>'
+panel.innerHTML='<h3>80 m² concept kite</h3><button id="wide">Full rig</button><button id="boatOnly">Boat</button><label><input id="showWing" type="checkbox" checked> Show kite</label><label><input type="checkbox" id="hammocks"> Show hammocks</label><label>Elevation <output id="wingDeg"></output><input type="range" min="32" max="78" value="45" id="wingAngle"></label><p>18 m flat span · 17 m from tow eye to canopy center. Illustrative ram-air wing and suspension lines. Independent of load studies and mast controls.</p>'
 document.querySelector('aside').insertBefore(panel,document.querySelector('aside').firstElementChild.nextSibling)
 const wing=new T.Group(),V=T.Vector3
 eye.add(wing)
@@ -1958,6 +1958,7 @@ for(let side of [-1,1])for(let t of [.2,.76]){
  for(let n of [1,5,9,13,15])wire(fork,P(side*n/16,t),0x485f68)
 }
 function setWing(){wing.rotation.order='YZX';wing.rotation.y=.38;wing.rotation.z=-Number($('wingAngle').value)*Math.PI/180;$('wingDeg').value=$('wingAngle').value+'°';wing.visible=$('showWing').checked;draw()}
+$('hammocks').onchange=e=>{hang19.visible=e.target.checked;draw()}
 $('showWing').onchange=$('wingAngle').oninput=setWing
 $('wide').onclick=()=>{view(0);$('showWing').checked=true;setWing();ctl.target.set(-2,6.6,1);c.position.copy(ctl.target).addScaledVector(new V(-.68,.23,.76).normalize(),Math.max(31,36/c.aspect));ctl.update();draw()}
 $('boatOnly').onclick=()=>view(0)
