@@ -1922,5 +1922,46 @@ lines34.children.forEach(m=>{m.material=new T.MeshBasicMaterial({color:m.materia
 window.paths34=()=>{if(lines34.visible){lines34.visible=false;document.getElementById("tag").style.display="none";draw();return}
 view(10);lines34.visible=true;ctl.target.set(.82,.94,0);c.position.set(.821,.94+Math.max(9.5,12.5/c.aspect),.001);ctl.update();$('tag').style.display='block';$('tag').textContent='Steering routes · proposed wheel base at saloon step · schematic';draw()}
 window.wall34=()=>{view(10);ctl.target.set(1.91,1.54,.53);c.position.copy(ctl.target).addScaledVector(new T.Vector3(-2.86,1.18,.69),Math.max(1,1.44/c.aspect));ctl.update();$('tag').style.display='none';draw()}
-view(0)
+// WINGSTART
+{
+const panel=document.createElement('section')
+panel.innerHTML='<h3>80 m² concept kite</h3><button id="wide">Full rig</button><button id="boatOnly">Boat</button><label><input id="showWing" type="checkbox" checked> Show kite</label><label>Elevation <output id="wingDeg"></output><input type="range" min="32" max="78" value="45" id="wingAngle"></label><p>18 m flat span · 17 m from tow eye to canopy center. Illustrative ram-air wing and suspension lines. Independent of load studies and mast controls.</p>'
+document.querySelector('aside').insertBefore(panel,document.querySelector('aside').firstElementChild.nextSibling)
+const wing=new T.Group(),V=T.Vector3
+eye.add(wing)
+const origin=new V(),P=(s,t,top=0)=>{
+ const phi=s*1.1,chord=(80/18)/.86*(1-.42*s*s),rad=17+9/1.1*(Math.cos(phi)-1)+chord*(.045*Math.sin(Math.PI*t)+top*.118*Math.sqrt(t)*(1-t)*2.55*(.85+.15*Math.pow(Math.sin(Math.PI*s*16),2)))
+ return new V(-rad,9/1.1*Math.sin(phi),chord*(t-.5)-s*s*.55)
+}
+const batches=new Map()
+function face(points,col){
+ if(!batches.has(col))batches.set(col,[])
+ for(let j of [0,1,2,0,2,3])batches.get(col).push(points[j])
+}
+for(let i=-16;i<16;i++){
+ let a=i/16,b=(i+1)/16,k=Math.abs(i+.5)
+ let col=k>13||k<1?0x103448:k<2||k>12?0xfff1c8:k>9?0xffab21:0xf04b20
+ for(let j=0;j<16;j++){
+ let l=j/16,h=(j+1)/16
+ for(let top of [0,1])face([P(a,l,top),P(b,l,top),P(b,h,top),P(a,h,top)],j>13?0x143948:col)
+ for(let s of i===15?[a,b]:[a])face([P(s,l),P(s,h),P(s,h,1),P(s,l,1)],0x993616)
+ }
+}
+for(const [color,points] of batches){
+ const geo=new T.BufferGeometry().setFromPoints(points);geo.computeVertexNormals()
+ wing.add(new T.Mesh(geo,new T.MeshStandardMaterial({color,side:T.DoubleSide,roughness:.82})))
+}
+const wire=(a,b,color)=>wing.add(new T.Line(new T.BufferGeometry().setFromPoints([a,b]),new T.LineBasicMaterial({color,transparent:true,opacity:.72})))
+for(let side of [-1,1])for(let t of [.2,.76]){
+ let fork=P(side*.48,t).multiplyScalar(.62)
+ wire(origin,fork,0x253746)
+ for(let n of [1,5,9,13,15])wire(fork,P(side*n/16,t),0x485f68)
+}
+function setWing(){wing.rotation.order='YZX';wing.rotation.y=.38;wing.rotation.z=-Number($('wingAngle').value)*Math.PI/180;$('wingDeg').value=$('wingAngle').value+'°';wing.visible=$('showWing').checked;draw()}
+$('showWing').onchange=$('wingAngle').oninput=setWing
+$('wide').onclick=()=>{view(0);$('showWing').checked=true;setWing();ctl.target.set(-2,6.6,1);c.position.copy(ctl.target).addScaledVector(new V(-.68,.23,.76).normalize(),Math.max(31,36/c.aspect));ctl.update();draw()}
+$('boatOnly').onclick=()=>view(0)
+$('wide').click()
+}
+
 }init()</script>
