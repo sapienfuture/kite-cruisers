@@ -1,6 +1,6 @@
-<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>C50-K | 25 kn</title>
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>K24 | 25 kn</title>
 <style>body{font:16px/1.5 system-ui;background:#f1f5f6;color:#173448;margin:auto;max-width:1060px;padding:3vw}section{padding:2vw;background:white;border-radius:15px;margin:20px 0}h1,h2{line-height:1.15}b,small{color:#08776b}select,button{font:inherit;padding:6px;border:1px solid #abc;border-radius:6px;background:white;color:inherit}table{width:100%;text-align:right;white-space:nowrap;border-collapse:collapse;font-variant-numeric:tabular-nums}th,td{padding:6px 10px;border-bottom:1px solid #dae4e8}div{overflow:auto}svg{width:100%;max-height:420px}th{background:#eaf1f5}p{max-width:86ch}tr:hover{background:#f4f8f8}</style>
-<small>C50-K　 /　 DESIGN STUDY　 /　 WINDWARD RUDDERS</small>
+<small>K24　 /　 DESIGN STUDY　 /　 WINDWARD RUDDERS</small>
 <h1>25 kn · Flying the leeward hull</h1>
 <p>Exploratory calculations only. The gust test begins with the hull already flying in smooth water. The independent ocean polars require both hulls immersed. Neither establishes safe operating limits.</p>
 <section><h2>How fast does the boat roll?</h2>
@@ -33,6 +33,6 @@ pts.forEach((p,i)=>p.forEach((t,j)=>{if(t)s+=(p[j-1]?line([p[j-1],t],C[i]):'')+'
 $('key').innerHTML=A.map((k,i)=>'<strong style="color:'+C[i]+'">● '+k+' m²</strong>').join('　　 ')+'　 ·　 rings in knots'
 $('plot').innerHTML=s+label(324,205,'0° upwind')+label(324,232,'180° downwind')+label(324,259,'Grid 30° to 180°')
 $('tab').innerHTML=table(['TWA',...A.map(k=>k+' m²'),'Best m²','Peak','VMG'],rows)}
-$('csv').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([['area_m2,twa,speed_kn,heel_deg,horizon_deg,eye_m,boat_deg,pitch_rms,roll_rms,mean_abs_plus3sigma,tension_kN,lee_m,wind_m,tip_m,residual_N,blade_CL,peak_deg,passes,downwind_kn',...data.flatMap(([k,a,r])=>r.map(z=>[k,a,...z].join(',')))].join('\n')],{type:'text/csv'}));a.download='C50-K-trials.csv';a.click()}
+$('csv').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([['area_m2,twa,speed_kn,heel_deg,horizon_deg,eye_m,boat_deg,pitch_rms,roll_rms,mean_abs_plus3sigma,tension_kN,lee_m,wind_m,tip_m,residual_N,blade_CL,peak_deg,passes,downwind_kn',...data.flatMap(([k,a,r])=>r.map(z=>[k,a,...z].join(',')))].join('\n')],{type:'text/csv'}));a.download='K24-trials.csv';a.click()}
 $('gust').onchange=gust;$('screen').onchange=show;show();gust()
 </script>
